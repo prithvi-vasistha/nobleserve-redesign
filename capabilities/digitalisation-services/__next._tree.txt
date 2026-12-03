@@ -1,0 +1,5 @@
+:HL["/nobleserve-redesign/_next/static/chunks/0sm8gm_hd450s.css","style"]
+:HC["/",""]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"slug","t":"c","k":"capabilities/digitalisation-services","s":["api","ask","components","contact","lib","search"]},"h":131168,"c":"$Q2"}]]
+0:{"b":"GYgOpX3QosaCdEP49S4No","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
