@@ -1,0 +1,7 @@
+:HL["/nobleserve-redesign/distil/template.css","style"]
+:HL["/nobleserve-redesign/nobleserve/site.css?v=dff5f8a1","style"]
+:HL["/nobleserve-redesign/distil/interactions-2.css","style"]
+:HL["/nobleserve-redesign/distil/interactions-4.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"slug","t":"oc","k":"case-studies/post-closing-turnaround","s":["api"]},"h":131136,"c":"$Q2"}]]
+0:{"b":"79D1_QZxdDsWa0Fseh2rj","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

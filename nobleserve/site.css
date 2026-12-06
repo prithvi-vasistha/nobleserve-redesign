@@ -1,0 +1,554 @@
+/* NobleServe additions on top of the Distil template. Keep this file small. */
+
+/* Certification names in the hero marquee, set as text so every mark is labelled */
+.logo-marquee_logo.ns-mark {
+  mix-blend-mode: normal;
+  max-height: none;
+  white-space: nowrap;
+  color: var(--_🟠-theme---dark--dark-2, currentColor);
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  opacity: 0.8;
+}
+
+
+.ns-header-note { max-width: 34rem; }
+
+.ns-card-link { color: inherit; text-decoration: none; }
+.ns-card-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.card_stats_number[data-count] { font-variant-numeric: tabular-nums; }
+
+.ns-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.ns-result {
+  display: block;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  color: var(--_🫱-brand-colors-edit-these---accent--blue);
+}
+
+.text-rich-text h2[id] { scroll-margin-top: 140px; }
+
+.navigation_link { white-space: nowrap; }
+.grid.ns-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.grid.ns-stat-grid > .card { grid-column: auto !important; }
+.ns-call { margin-top: 8px; }
+
+/* Certifications hall of fame: each card is a lit plaque with its logo on a mount */
+.ns-hall .pricing-header_wrapper { justify-content: flex-start; }
+.ns-plaque {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  background-image: radial-gradient(70% 45% at 50% 0%, rgb(255 255 255 / 0.07), transparent 70%);
+}
+.ns-plaque::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: calc(var(--_⭕-radius---radius-card) - 6px);
+  pointer-events: none;
+}
+.ns-plaque_mount {
+  width: 136px;
+  height: 136px;
+  margin: 8px auto 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f2efe9;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 0 0 10px rgb(255 255 255 / 0.03), 0 24px 40px -20px rgb(0 0 0 / 0.9);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ns-plaque_mount img { width: 96px; height: 96px; object-fit: contain; }
+.ns-plaque:hover .ns-plaque_mount { transform: translateY(-4px); }
+.ns-plaque .card_price-row { justify-content: center; align-items: baseline; }
+.ns-plaque .card_pricing-wrap { display: flex; flex-direction: column; align-items: center; }
+/* Plaques end with the description: no divider or gap left from the removed list and button */
+.ns-plaque .card_pricing-top { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .ns-plaque_mount { transition: none; } }
+.card.is-pricing.ns-plaque { background-color: var(--_🟠-theme---background--background-2); }
+
+/* Ask NobleSteed: set like the rest of the site. Square-cornered buttons and fields at
+   the template's radii, hairline rules between suggestions, the site's drawn arrow, and
+   type at reading size. The panel is translucent so the page's dusk light shows through.
+   Layouts (see chat.js): html[data-chat="side"] is the right sidebar on wide landscape
+   windows; html[data-chat="page"] is the full-screen view under the header elsewhere. */
+html { --ns-chat-w: clamp(360px, 28vw, 440px); --ns-chat-top: 80px; --ns-chat-ease: cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ns-chat {
+  --chat-line: rgb(242 239 233 / 0.12);
+  --chat-raised: rgb(242 239 233 / 0.06);
+  --chat-text: var(--_🫱-brand-colors-edit-these---light--light-1, #f2efe9);
+  --chat-muted: rgb(242 239 233 / 0.62);
+  --chat-light: var(--_🫱-brand-colors-edit-these---light--light-1, #f2efe9);
+  --chat-dark: var(--_🫱-brand-colors-edit-these---dark--dark-1, #0a0a0a);
+  font-family: var(--_🫱-brand-typography-edit-these---brand--font-family--body);
+}
+.ns-chat .ns-arrow { transition: transform 0.35s var(--ns-chat-ease); }
+
+.ns-chat_launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--_⭕-radius---radius-button, 8px);
+  background: var(--chat-light);
+  color: var(--chat-dark);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 16px 32px -16px rgb(0 0 0 / 0.8);
+  transition: transform 0.3s var(--ns-chat-ease), opacity 0.3s ease;
+}
+.ns-chat_launcher:hover .ns-arrow { transform: translateX(3px); }
+.ns-chat[data-ready="false"] .ns-chat_launcher, html.ns-chat-open .ns-chat_launcher { opacity: 0; transform: translateY(12px); pointer-events: none; }
+
+/* The panel, common to both layouts */
+.ns-chat_panel {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  background: rgb(12 12 12 / 0.58);
+  -webkit-backdrop-filter: blur(28px) saturate(1.35);
+  backdrop-filter: blur(28px) saturate(1.35);
+  color: var(--chat-text);
+  visibility: hidden;
+  transition: transform 0.45s var(--ns-chat-ease), opacity 0.45s var(--ns-chat-ease), visibility 0s linear 0.45s;
+}
+html.ns-chat-open[data-chat] .ns-chat_panel { visibility: visible; transform: none; opacity: 1; transition: transform 0.45s var(--ns-chat-ease), opacity 0.45s var(--ns-chat-ease), visibility 0s; }
+
+/* Sidebar: the page and its header give up the panel's width, so nothing hides under the chat. */
+html[data-chat="side"] .ns-chat_panel { top: 0; right: 0; bottom: 0; z-index: 1000; width: var(--ns-chat-w); border-left: 1px solid var(--chat-line); transform: translateX(100%); }
+body { transition: padding-right 0.45s var(--ns-chat-ease); }
+.navigation.w-nav { transition: width 0.45s var(--ns-chat-ease); }
+html.ns-chat-open[data-chat="side"] body { padding-right: var(--ns-chat-w); }
+/* The header has a set width (100% of the window), so it narrows by width; its bar re-centers in the page. */
+html.ns-chat-open[data-chat="side"] .navigation.w-nav { width: calc(100% - var(--ns-chat-w)); margin-left: 0; margin-right: 0; }
+html[data-chat="side"] .ns-chat_back { display: none; }
+
+/* Page view: fills the screen under the header, which stays usable above it. */
+html[data-chat="page"] .ns-chat_panel { top: var(--ns-chat-top); right: 0; bottom: 0; left: 0; z-index: 998; background: rgb(12 12 12 / 0.72); border-top: 1px solid var(--chat-line); border-radius: var(--_⭕-radius---radius-card, 16px) var(--_⭕-radius---radius-card, 16px) 0 0; opacity: 0; transform: translateY(24px); }
+html.ns-chat-open[data-chat="page"], html.ns-chat-open[data-chat="page"] body { overflow: hidden; }
+html[data-chat="page"] .ns-chat_close { display: none; }
+
+.ns-chat_head { flex: none; display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px 16px 12px 24px; border-bottom: 1px solid var(--chat-line); }
+.ns-chat_mark { display: grid; color: var(--chat-text); }
+.ns-chat_mark svg { width: 22px; height: 20px; }
+.ns-chat_title { margin: 0; font-size: 1.125rem; font-weight: 400; line-height: 1.3; letter-spacing: -0.01em; color: var(--chat-text); }
+.ns-chat_close { margin-left: auto; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: var(--_⭕-radius---radius-button, 8px); background: transparent; color: var(--chat-muted); cursor: pointer; }
+.ns-chat_close:hover { background: var(--chat-raised); color: var(--chat-text); }
+.ns-chat_back { display: inline-flex; align-items: center; gap: 8px; height: 40px; margin: 0 8px 0 -8px; padding: 0 12px 0 8px; border: 0; border-radius: var(--_⭕-radius---radius-button, 8px); background: transparent; color: var(--chat-text); font: inherit; font-size: 1rem; cursor: pointer; }
+.ns-chat_back:hover { background: var(--chat-raised); }
+html[data-chat="page"] .ns-chat_head { gap: 10px; padding-left: 20px; }
+html[data-chat="page"] .ns-chat_head .ns-chat_mark { margin-left: auto; }
+
+/* The conversation is the only part that scrolls; the header and the form stay put. */
+.ns-chat_log { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+.ns-chat_msg { flex: none; font-size: 1rem; line-height: 1.6; animation: ns-msg-in 0.3s ease-out; }
+.ns-chat_msg p { margin: 0; }
+/* Answers read as text on the panel, like the site's paragraphs; only the visitor's question sits in a block. */
+.ns-chat_msg.is-bot { align-self: stretch; color: var(--chat-text); }
+.ns-chat_msg.is-user { align-self: flex-end; max-width: 85%; padding: 12px 16px; border-radius: var(--_⭕-radius---radius-button, 8px); background: var(--chat-light); color: var(--chat-dark); }
+.ns-chat_msg.is-error { padding-left: 16px; border-left: 2px solid #c65926; }
+.ns-chat_msg a { color: inherit; text-underline-offset: 4px; }
+.ns-chat_image { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 14px; border-radius: 12px; background: var(--chat-raised); }
+@keyframes ns-msg-in { from { opacity: 0; transform: translateY(6px); } }
+
+.ns-chat_link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--chat-line); text-underline-offset: 6px; color: var(--chat-text); }
+.ns-chat_link:hover { text-decoration-color: currentColor; }
+.ns-chat_link:hover .ns-arrow { transform: translateX(3px); }
+
+.ns-chat_thinking { display: inline-flex; align-items: center; gap: 10px; color: var(--chat-muted); }
+.ns-chat_dots { display: inline-flex; gap: 4px; }
+.ns-chat_dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: ns-dot 1.1s ease-in-out infinite; }
+.ns-chat_dots i:nth-child(2) { animation-delay: 0.15s; }
+.ns-chat_dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes ns-dot { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+/* Suggested questions as a ruled list under the latest answer, like the site's index rows. */
+.ns-chat_suggest { flex: none; display: flex; flex-direction: column; margin-top: 4px; border-bottom: 1px solid var(--chat-line); }
+.ns-chat_chip { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 14px 0; border: 0; border-top: 1px solid var(--chat-line); background: transparent; color: var(--chat-text); font: inherit; font-size: 1rem; line-height: 1.4; text-align: left; cursor: pointer; }
+.ns-chat_chip .ns-arrow { flex: none; color: var(--chat-muted); }
+.ns-chat_chip:hover:not(:disabled) .ns-arrow { transform: translateX(3px); color: var(--chat-text); }
+.ns-chat_chip:disabled { opacity: 0.45; cursor: default; }
+
+.ns-chat_form { flex: none; display: flex; gap: 8px; padding: 16px 24px 24px; padding-bottom: max(24px, env(safe-area-inset-bottom)); border-top: 1px solid var(--chat-line); }
+.ns-chat_form input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 1px solid var(--chat-line); border-radius: var(--_⭕-radius---radius-input, 8px); background: var(--chat-raised); color: var(--chat-text); font: inherit; font-size: 1rem; }
+.ns-chat_form input::placeholder { color: var(--chat-muted); }
+.ns-chat_form input:focus { outline: none; border-color: rgb(242 239 233 / 0.4); }
+.ns-chat_form button { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: 0; border-radius: var(--_⭕-radius---radius-button, 8px); background: var(--chat-light); color: var(--chat-dark); cursor: pointer; }
+.ns-chat_form button:disabled, .ns-chat_form input:disabled { opacity: 0.5; cursor: default; }
+.ns-chat :focus-visible { outline: 2px solid var(--chat-light); outline-offset: 2px; }
+
+@media (max-width: 479px) {
+  .ns-chat_launcher { right: 16px; bottom: 16px; }
+  .ns-chat_log { padding: 20px; }
+  .ns-chat_form { padding: 12px 20px 20px; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ns-chat_panel, html.ns-chat-open[data-chat] .ns-chat_panel, body, .navigation.w-nav { transition: none; }
+  .ns-chat_msg, .ns-chat_dots i { animation: none; }
+  .ns-chat .ns-arrow { transition: none; }
+}
+
+/* Home hero: keep the whole composition (photo, case card, certification ribbon)
+   inside the first screen. The template sizes the photo at 3:2 of its column, which
+   runs past the fold on wide but short windows. */
+@media screen and (min-width: 992px) {
+  .section.hero {
+    --ns-hero-top: min(var(--_📐-spacing---section-padding--section-extra-large), max(128px, 20svh));
+  }
+  .section.hero > .section-padding:first-child {
+    height: var(--ns-hero-top);
+  }
+  .section.hero .hero-a_image-column {
+    height: clamp(520px, calc(100svh - var(--ns-hero-top) - 40px), 880px);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .section.hero .hero-a_image-column > .image-wrapper {
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 0;
+  }
+  .section.hero .hero-a_image-column > .image-wrapper > img.image {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Home sky: dusk light behind the page, taken from the hero photo (ember horizon,
+   slate night). It fades toward night as the page scrolls. Every moving layer only
+   changes transform or opacity, so the compositor animates it at the display's rate
+   without repainting. */
+.ns-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  background: var(--_🟠-theme---background--background-1, #0a0a0a);
+}
+.ns-sky_light {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.ns-sky_light.is-ember {
+  /* Brand accent, low. Sits behind the hero photo like the sun just below the horizon. */
+  width: 78vmax; height: 62vmax;
+  top: -30vmax; right: -18vmax;
+  background: radial-gradient(closest-side, rgb(198 89 38 / 0.34), rgb(198 89 38 / 0.12) 55%, rgb(198 89 38 / 0) 100%);
+  animation: ns-sky-ember 46s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+.ns-sky_light.is-horizon {
+  /* Warm amber band, wide and soft. */
+  width: 96vmax; height: 46vmax;
+  top: 6vmax; left: -34vmax;
+  background: radial-gradient(closest-side, rgb(217 139 74 / 0.16), rgb(217 139 74 / 0.05) 60%, rgb(217 139 74 / 0) 100%);
+  animation: ns-sky-horizon 58s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+.ns-sky_light.is-night {
+  /* Slate blue from the dusk sky, the cool side that takes over lower down. */
+  width: 88vmax; height: 72vmax;
+  bottom: -40vmax; right: -24vmax;
+  background: radial-gradient(closest-side, rgb(46 74 102 / 0.36), rgb(46 74 102 / 0.12) 55%, rgb(46 74 102 / 0) 100%);
+  animation: ns-sky-night 64s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+/* Static grain keeps the dark gradients from banding. It never moves. */
+.ns-sky_grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes ns-sky-ember {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-14vmax, 8vmax, 0) scale(1.12); }
+}
+@keyframes ns-sky-horizon {
+  from { transform: translate3d(0, 0, 0) scale(1, 1); }
+  to { transform: translate3d(22vmax, -4vmax, 0) scale(1.1, 0.92); }
+}
+@keyframes ns-sky-night {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-18vmax, -10vmax, 0) scale(1.08); }
+}
+/* Dusk to night: the warm lights dim as the page scrolls, the cool one grows. */
+@supports (animation-timeline: scroll()) {
+  .ns-sky_light.is-ember, .ns-sky_light.is-horizon {
+    animation: var(--ns-drift), ns-sky-dim linear both;
+    animation-timeline: auto, scroll(root);
+  }
+  .ns-sky_light.is-ember { --ns-drift: ns-sky-ember 46s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+  .ns-sky_light.is-horizon { --ns-drift: ns-sky-horizon 58s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+}
+@keyframes ns-sky-dim { to { opacity: 0.35; } }
+
+/* Let the sky show through the home page's sections. Cards keep their own surfaces. */
+.ns-has-sky body { background-color: var(--_🟠-theme---background--background-1, #0a0a0a); }
+.ns-has-sky .main-wrapper .section { background-color: transparent; }
+/* Notches are drawn by clip-path (sky.js), so the painted blocks go. */
+.ns-clipped > .image_shape, .ns-clipped > .cta-image_shape { visibility: hidden; }
+.ns-fade-x { -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--ns-fade), #000 calc(100% - var(--ns-fade)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--ns-fade), #000 calc(100% - var(--ns-fade)), transparent); }
+.ns-fade-y { -webkit-mask-image: linear-gradient(180deg, transparent, #000 var(--ns-fade), #000 calc(100% - var(--ns-fade)), transparent); mask-image: linear-gradient(180deg, transparent, #000 var(--ns-fade), #000 calc(100% - var(--ns-fade)), transparent); }
+.ns-fade-x > .logo-marquee_fadeout, .ns-fade-y > .testimonials01_fadeout { display: none; }
+
+@media (max-width: 767px) {
+  /* Phones: two lights, smaller, for less GPU memory. */
+  .ns-sky_light.is-horizon { display: none; }
+  .ns-sky_light.is-ember { width: 120vmax; height: 90vmax; top: -50vmax; right: -50vmax; }
+  .ns-sky_light.is-night { width: 120vmax; height: 100vmax; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ns-sky_light { animation: none !important; will-change: auto; }
+}
+
+/* Endless marquee. The template's marquee shifts each copy by exactly its own size (-100%), but
+   the copies sit a gap apart, so every restart jumped by that gap. Moving the gap inside each
+   copy as padding makes one copy's size equal the distance between copies, and the restart lands
+   on an identical frame. The marquee timeline itself was set to play forward
+   once, reverse and stop; it now repeats forever (public/distil/runtime/webflow.*.js). */
+.logo-marquee { column-gap: 0; }
+.logo-marquee > .logo-marquee_list { padding-right: 32px; }
+
+/* Hero case card arrow: one drawn arrow that nudges on hover (see heroCase in the build script). */
+.ns-card-arrow { flex: none; display: block; transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.case-study-small_card:hover .ns-card-arrow,
+.case-study-small_card:focus-visible .ns-card-arrow { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .ns-card-arrow { transition: none; } }
+
+/* Inner pages, set like an editorial print page (see "editorial inner-page sections" in the build
+   script): a margin label beside each section, two-tone sentence headings, ruled tables, captioned
+   photos and figures. No cards, chips or icon tiles. One section per page sits on the brand's light
+   paper to break up the dark. The brand accent marks only the large numerals and results. */
+.ns-chapter {
+  --ns-ink: var(--_🫱-brand-colors-edit-these---light--light-1, #f2efe9);
+  --ns-ink-2: rgb(242 239 233 / 0.6);
+  --ns-hair: rgb(242 239 233 / 0.12);
+  --ns-accent: var(--_🫱-brand-colors-edit-these---accent--blue, #c65926);
+  color: var(--ns-ink);
+}
+.ns-has-sky .main-wrapper .section.ns-chapter.is-paper, .ns-chapter.is-paper {
+  --ns-ink: #0a0a0a;
+  --ns-ink-2: rgb(10 10 10 / 0.62);
+  --ns-hair: rgb(10 10 10 / 0.14);
+  --ns-accent: #a8471b;
+  background-color: var(--_🫱-brand-colors-edit-these---light--light-1, #f2efe9);
+}
+.ns-chapter > .container { padding-block: clamp(72px, 9vw, 136px); }
+.ns-chapter + .ns-chapter:not(.is-paper) > .container { padding-top: 0; }
+.ns-chapter.is-paper + .ns-chapter > .container { padding-top: clamp(72px, 9vw, 136px); }
+.ns-chapter_grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 32px; padding-top: 24px; border-top: 1px solid var(--ns-hair); }
+/* The left column stays empty: the offset is the page's margin, not a place for labels. */
+.ns-chapter_main { grid-column: 2; min-width: 0; }
+.ns-title { margin: 0 0 clamp(40px, 5vw, 64px); max-width: 24em; font-size: clamp(1.75rem, 3vw, 2.625rem); line-height: 1.16; font-weight: 400; letter-spacing: -0.02em; color: var(--ns-ink); }
+.ns-title_muted { color: var(--ns-ink-2); }
+.ns-arrow { flex: none; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* Ruled rows */
+.ns-rule { border-bottom: 1px solid var(--ns-hair); }
+.ns-rule_row { display: grid; gap: 24px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--ns-hair); }
+.ns-rule_row.is-head { padding: 14px 0; color: var(--ns-ink); }
+.ns-rule_cell { min-width: 0; font-size: 1.0625rem; line-height: 1.55; color: var(--ns-ink-2); }
+.ns-rule.is-3 .ns-rule_row { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); }
+.ns-rule.is-2 .ns-rule_row { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.ns-rule.is-list .ns-rule_row { grid-template-columns: minmax(0, 1fr); padding: 18px 0; }
+.ns-rule.is-words .ns-rule_row { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: center; }
+.ns-rule.is-index .ns-rule_row { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 24px; align-items: center; }
+.ns-rule.is-offer .ns-rule_row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding: 28px 0; }
+.ns-rule.is-compare .ns-rule_row { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr); }
+.ns-rule.is-offices .ns-rule_row { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 6fr); }
+.ns-rule_key { color: var(--ns-ink); font-size: 1.125rem; }
+.ns-rule_big { color: var(--ns-ink); font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.25; letter-spacing: -0.01em; text-decoration: none; }
+a.ns-rule_big:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.ns-rule_note { font-size: 1.0625rem; }
+.ns-rule_go { color: var(--ns-ink); display: grid; }
+.ns-rule_row:hover .ns-rule_go .ns-arrow { transform: translateX(4px); }
+.ns-tasks { display: block; font-size: 1.0625rem; line-height: 1.7; }
+.ns-before { text-decoration: line-through; text-decoration-color: var(--ns-hair); }
+.ns-rule.is-compare .ns-rule_cell:last-child { color: var(--ns-ink); }
+
+/* Captioned photo */
+.ns-figure { margin: 0 0 48px; }
+.ns-figure_frame { aspect-ratio: 21 / 9; border-radius: 12px; overflow: hidden; background: var(--ns-hair); }
+.ns-figure_frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Figures */
+.ns-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ns-hair); }
+.ns-figures_item { padding: 24px 24px 0; border-left: 1px solid var(--ns-hair); }
+.ns-figures_item:first-child { padding-left: 0; border-left: 0; }
+.ns-figures_value { font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--ns-ink); font-variant-numeric: tabular-nums; }
+.ns-figures_item p { margin: 16px 0 0; font-size: 1.0625rem; line-height: 1.55; color: var(--ns-ink-2); }
+
+/* Steps of the work */
+.ns-stepset { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--ns-n), minmax(0, 1fr)); border-top: 1px solid var(--ns-hair); border-bottom: 1px solid var(--ns-hair); }
+.ns-stepset li { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 220px; margin: 0; padding: 24px 20px 24px; border-left: 1px solid var(--ns-hair); }
+.ns-stepset li:first-child { border-left: 0; padding-left: 0; }
+.ns-stepset_n { font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1; font-weight: 300; letter-spacing: -0.04em; color: var(--ns-accent); font-variant-numeric: tabular-nums; }
+.ns-stepset_title { font-size: 1.125rem; line-height: 1.35; color: var(--ns-ink); }
+
+/* Wordmarks */
+.ns-words { display: flex; flex-wrap: wrap; gap: 8px 40px; }
+.ns-words span { font-size: clamp(1.25rem, 2.2vw, 1.75rem); letter-spacing: -0.015em; color: var(--ns-ink); opacity: 0.86; }
+
+/* Inline links */
+.ns-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ns-ink); text-decoration: underline; text-decoration-color: var(--ns-hair); text-decoration-thickness: 1px; text-underline-offset: 6px; transition: text-decoration-color 0.3s; }
+.ns-link:hover { text-decoration-color: currentColor; }
+.ns-link:hover .ns-arrow { transform: translateX(4px); }
+.ns-where { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 32px; padding-top: 22px; border-top: 1px solid var(--ns-hair); }
+
+/* Platform */
+.ns-platform { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+.ns-platform > img { height: 44px; width: auto; }
+.ns-platform .ns-rule { width: 100%; }
+
+/* Data protection */
+.ns-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; border-top: 1px solid var(--ns-hair); }
+.ns-proof_item { display: flex; align-items: center; gap: 16px; padding: 24px 0; }
+.ns-proof_item > span:last-child { display: flex; flex-direction: column; gap: 2px; color: var(--ns-ink-2); font-size: 1.0625rem; }
+.ns-proof_item strong { color: var(--ns-ink); font-weight: 400; font-size: 1.125rem; }
+.ns-mount { flex: none; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: #f2efe9; box-shadow: 0 0 0 1px var(--ns-hair); }
+.ns-mount img { width: 50px; height: 50px; object-fit: contain; }
+.ns-proof_note { grid-column: 1 / -1; margin: 0; padding-top: 24px; border-top: 1px solid var(--ns-hair); color: var(--ns-ink-2); line-height: 1.6; }
+.ns-proof_note .ns-link { margin-left: 4px; }
+
+/* Case studies */
+.ns-cases { border-bottom: 1px solid var(--ns-hair); }
+.ns-case { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 4fr); gap: 40px; align-items: start; padding: 32px 0; border-top: 1px solid var(--ns-hair); color: inherit; text-decoration: none; }
+.ns-case_value { font-size: clamp(3rem, 5.6vw, 5rem); line-height: 0.9; font-weight: 300; letter-spacing: -0.05em; color: var(--ns-accent); font-variant-numeric: tabular-nums; }
+.ns-case_value span { font-size: 0.5em; letter-spacing: 0; }
+.ns-case_text { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.ns-case_title { margin: 0; font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.25; font-weight: 400; letter-spacing: -0.01em; color: var(--ns-ink); }
+.ns-case_text p { margin: 0; color: var(--ns-ink-2); line-height: 1.6; }
+.ns-case_text .ns-link { margin-top: 8px; }
+.ns-case_media { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; }
+.ns-case_media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ns-case:hover .ns-case_media img { transform: scale(1.03); }
+.ns-case:hover .ns-link { text-decoration-color: currentColor; }
+.ns-case:hover .ns-link .ns-arrow { transform: translateX(4px); }
+
+/* Case study story column */
+.ns-story { --ns-ink: var(--_🫱-brand-colors-edit-these---light--light-1, #f2efe9); --ns-ink-2: rgb(242 239 233 / 0.6); --ns-hair: rgb(242 239 233 / 0.12); display: flex; flex-direction: column; gap: 56px; }
+.ns-story_part { padding-top: 24px; border-top: 1px solid var(--ns-hair); }
+.ns-story_heading { margin: 0 0 20px; font-size: 1.5rem; line-height: 1.25; font-weight: 400; letter-spacing: -0.01em; color: var(--ns-ink); }
+.ns-story_body { display: flex; flex-direction: column; gap: 16px; }
+.ns-story_body p { margin: 0; color: var(--ns-ink-2); line-height: 1.65; }
+.ns-story_body .ns-story_lead { font-size: 1.25rem; line-height: 1.5; color: var(--ns-ink); }
+.ns-story_change { padding-bottom: 16px; }
+.ns-story_change + .ns-story_change { padding-top: 16px; border-top: 1px solid var(--ns-hair); }
+.ns-story_change h3 { margin: 0 0 6px; font-size: 1.125rem; font-weight: 400; line-height: 1.35; color: var(--ns-ink); }
+.ns-story .ns-rule { margin-top: 16px; }
+.ns-story .ns-rule_cell { font-size: 1.0625rem; }
+
+@media (max-width: 991px) {
+  .ns-chapter_grid { grid-template-columns: 1fr; gap: 20px; }
+  .ns-chapter_main { grid-column: 1; }
+  .ns-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ns-figures_item:nth-child(3) { padding-left: 0; border-left: 0; }
+  .ns-figures_item:nth-child(n + 3) { margin-top: 32px; }
+  .ns-stepset { grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 0; }
+  .ns-stepset li { min-height: 160px; border-bottom: 1px solid var(--ns-hair); }
+  .ns-stepset li:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .ns-case { grid-template-columns: minmax(0, 2fr) minmax(0, 6fr); }
+  .ns-case_media { display: none; }
+}
+@media (max-width: 767px) {
+  .ns-title { font-size: 1.625rem; }
+  .ns-rule_row, .ns-rule.is-3 .ns-rule_row, .ns-rule.is-2 .ns-rule_row, .ns-rule.is-words .ns-rule_row, .ns-rule.is-compare .ns-rule_row, .ns-rule.is-offices .ns-rule_row { grid-template-columns: 1fr; gap: 6px; }
+  .ns-rule.is-offer .ns-rule_row { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 22px 0; }
+  .ns-rule.is-index .ns-rule_row { grid-template-columns: minmax(0, 1fr) 20px; gap: 4px 12px; }
+  .ns-rule.is-index .ns-rule_cell:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .ns-rule.is-index .ns-rule_cell:nth-child(3) { grid-column: 2; grid-row: 1; }
+  .ns-figure_frame { aspect-ratio: 4 / 3; }
+  .ns-figures_item p { font-size: 1rem; }
+  .ns-stepset { grid-template-columns: 1fr; }
+  .ns-stepset li { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 20px; min-height: 0; padding: 20px 0; border-left: 0; }
+  .ns-stepset_n { font-size: 2rem; min-width: 48px; }
+  .ns-proof { grid-template-columns: 1fr; }
+  .ns-proof_item + .ns-proof_item { padding-top: 0; }
+  .ns-case { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ns-arrow, .ns-case_media img, .ns-link { transition: none; }
+  .ns-case:hover .ns-case_media img { transform: none; }
+}
+.ns-chapter[id] { scroll-margin-top: 72px; }
+/* The template hero already ends with generous space, so the first chapter after it starts at its rule. */
+.section:not(.ns-chapter) + .ns-chapter:not(.is-paper) > .container { padding-top: 0; }
+.ns-rule_body { display: block; margin-top: 6px; }
+.ns-best { display: block; margin-top: 10px; color: var(--ns-ink); font-size: 1.0625rem; }
+.ns-lockup { height: 36px; width: auto; display: block; }
+/* The PCR lockup stacks its name over a tagline, so it needs more height to read at the same size. */
+.ns-lockup[src*="pcr-"] { height: 64px; margin-top: -8px; }
+.ns-rule.is-platforms .ns-rule_row { padding: 32px 0; }
+.ns-after { margin-top: 32px; }
+
+/* Tablets (768–991px). The template keeps its desktop columns down to 768px, which
+   squeezes the hero and the case-study story into half-width strips. Stack them as the
+   phone layout does, with the image and text at full width. */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .section.hero .w-layout-grid > .hero-a_column,
+  .section.hero .w-layout-grid > .hero-a_image-column { grid-column: 1 / -1 !important; }
+  .section.hero .hero-a_column { max-width: 640px; }
+  .section.hero .hero-a_image-column { grid-template-columns: minmax(0, 1fr); }
+  .section.hero .hero-a_image-column > .image-wrapper { aspect-ratio: 16 / 9; }
+  .w-layout-grid:has(> .flex-down > .ns-story) > * { grid-column: 1 / -1 !important; }
+  .w-layout-grid:has(> .flex-down > .ns-story) > .height-100 { height: auto; }
+}
+
+/* No small uppercase labels: the template's .label (form fields, case-study facts) reads in sentence case. */
+.label { text-transform: none; letter-spacing: normal; font-size: 1.0625rem; }
+/* With the category pill gone, the hero case card's arrow keeps to the right. */
+.ns-card-arrow { margin-left: auto; }
+/* The figure and its unit read as one value ("45%"), not two. */
+.card.is-stats .card_stats_top { column-gap: 2px; }
+/* Phones: the before-and-after table keeps Before and After side by side under their headings,
+   with each row's label on its own line above them. */
+@media (max-width: 767px) {
+  .ns-rule.is-compare .ns-rule_row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 16px; }
+  .ns-rule.is-compare .ns-rule_cell:first-child { grid-column: 1 / -1; }
+  .ns-rule.is-compare .ns-rule_row.is-head .ns-rule_cell:first-child { display: none; }
+}
+/* The hero headline sets each phrase on its own line. */
+.ns-line { display: block; }
+
+/* Reading size. The template set body copy at 14px and 16px; these tokens raise every
+   paragraph, list and label that uses them by about one step. Headings keep their scale. */
+html body {
+  --_🆎-typography---text--small--txt-small-size: 16px;
+  --_🆎-typography---text--medium--txt-medium-size: 18px;
+  --_🆎-typography---text--large--txt-large-size: 22px;
+  --_🆎-typography---label--small--label-size: 14px;
+}
+@media screen and (max-width: 767px) {
+  html body {
+    --_🆎-typography---text--medium--txt-medium-size: 17px;
+    --_🆎-typography---text--large--txt-large-size: 20px;
+  }
+}
+/* Cards that follow their link on a click anywhere (see site.js). */
+.ns-hit { cursor: pointer; }
+.ns-hit:hover .ns-arrow { transform: translateX(4px); }
+/* The menu bar keeps the template's text sizes: at the larger reading size its links crowd the Contact Us button. */
+html body .navigation {
+  --_🆎-typography---text--small--txt-small-size: 14px;
+  --_🆎-typography---text--medium--txt-medium-size: 16px;
+  --_🆎-typography---label--small--label-size: 12px;
+}
+/* The certification strip stays inside the text column: it enters at the image's edge and
+   runs out at the left margin, in line with the headline. Without its old label the strip
+   took its full content width and ran on behind the image to the edge of the screen. */
+.section.hero .hero_logo-grid { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.section.hero .hero_logo-grid > .logo-marquee { width: 100%; min-width: 0; }
