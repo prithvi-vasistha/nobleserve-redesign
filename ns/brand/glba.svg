@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5fc4"/><stop offset="1" stop-color="#152f7a"/></linearGradient>
+<path id="t" d="M 21 120 A 99 99 0 0 1 219 120"/>
+<path id="b" d="M 11 120 A 109 109 0 0 0 229 120"/>
+</defs>
+<circle cx="120" cy="120" r="119" fill="#fff"/>
+<circle cx="120" cy="120" r="114" fill="url(#g)"/>
+<circle cx="120" cy="120" r="92" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/>
+<circle cx="120" cy="120" r="86" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+<g fill="#fff" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<text font-size="13.5" letter-spacing="2.4"><textPath href="#t" startOffset="50%">GRAMM · LEACH · BLILEY</textPath></text>
+<text font-size="13.5" letter-spacing="2.4"><textPath href="#b" startOffset="50%">FINANCIAL PRIVACY</textPath></text>
+<circle cx="14" cy="120" r="2.6"/><circle cx="226" cy="120" r="2.6"/>
+<path d="M120 66l28 14v5H92v-5z M96 89h7v17h-7z M109 89h7v17h-7z M124 89h7v17h-7z M137 89h7v17h-7z M90 109h60v5H90z" />
+<text x="120" y="162" font-size="48" letter-spacing="1">GLBA</text>
+
+</g>
+</svg>

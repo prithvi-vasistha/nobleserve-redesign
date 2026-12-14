@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7fd6"/><stop offset="1" stop-color="#0b4a9a"/></linearGradient>
+<path id="t" d="M 21 120 A 99 99 0 0 1 219 120"/>
+<path id="b" d="M 11 120 A 109 109 0 0 0 229 120"/>
+</defs>
+<circle cx="120" cy="120" r="119" fill="#fff"/>
+<circle cx="120" cy="120" r="114" fill="url(#g)"/>
+<circle cx="120" cy="120" r="92" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/>
+<circle cx="120" cy="120" r="86" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+<g fill="#fff" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<text font-size="13.5" letter-spacing="2.4"><textPath href="#t" startOffset="50%">HEALTH INFORMATION</textPath></text>
+<text font-size="13.5" letter-spacing="2.4"><textPath href="#b" startOffset="50%">PRIVACY  ·  SECURITY</textPath></text>
+<circle cx="14" cy="120" r="2.6"/><circle cx="226" cy="120" r="2.6"/>
+<path d="M113 56h14v14h14v14h-14v14h-14V84H99V70h14z" />
+<text x="120" y="146" font-size="48" letter-spacing="1">HIPAA</text>
+<text x="120" y="170" font-size="14" letter-spacing="4.5" fill-opacity=".9">ALIGNED</text>
+</g>
+</svg>

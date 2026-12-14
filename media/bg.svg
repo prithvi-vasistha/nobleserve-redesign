@@ -1,0 +1,21 @@
+<svg width="390" height="341" viewBox="0 0 390 341" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="390" height="341" fill="#F4F6EC"/>
+<g clip-path="url(#clip0_1242_3522)">
+<mask id="mask0_1242_3522" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="63" y="0" width="258" height="257">
+<rect x="63.2031" width="256.956" height="256.956" rx="128.478" fill="url(#paint0_radial_1242_3522)"/>
+</mask>
+<g mask="url(#mask0_1242_3522)">
+<rect x="81.5195" y="12" width="231.903" height="231.903"/>
+<rect x="62.8477" y="-6.67188" width="269.248" height="269.248" fill="#A9DE5A"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_1242_3522" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(191.681 128.478) rotate(90) scale(128.478)">
+<stop stop-color="#D9D9D9"/>
+<stop offset="1" stop-color="#737373" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_1242_3522">
+<rect width="256.956" height="238" fill="white" transform="translate(63.2031)"/>
+</clipPath>
+</defs>
+</svg>
